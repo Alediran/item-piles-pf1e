@@ -1,6 +1,6 @@
 Hooks.once("item-piles-ready", async () => {
   const data = {
-    VERSION: "1.0.3",
+    VERSION: "1.0.4",
 
     // The actor class type is the type of actor that will be used for the default item pile actor that is created on first item drop.
     ACTOR_CLASS_TYPE: "npc",
@@ -31,7 +31,7 @@ Hooks.once("item-piles-ready", async () => {
     // This function is an optional system handler that specifically transforms an item when it is added to actors, eg turns it into a spell scroll if it was a spell
     ITEM_TRANSFORMER: async (itemData) => {
       if (itemData.type === "spell") {
-        return pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
+        return pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           allowSpell: false,
         });
       }
@@ -42,8 +42,7 @@ Hooks.once("item-piles-ready", async () => {
     // This function is an optional system handler that specifically transforms an item's price into a more unified numeric format
     // READ: OPTIONAL - this is ONLY NEEDED if your system's price attribute is NOT a number
     ITEM_COST_TRANSFORMER: (item, currencies, price_property) => {
-      return item.getValue({
-        sellValue: 1.0,
+      return item.system.getValue({
         single: true,
         inLowestDenomination: false,
       });
